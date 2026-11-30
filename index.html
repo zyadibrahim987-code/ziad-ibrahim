@@ -399,6 +399,59 @@ html[dir=rtl] .car-slide figcaption{direction:rtl;text-align:right}
 #app{transition:opacity .35s}
 #app.swap{opacity:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* sessions */
+.sess-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.sess-meta{display:flex;gap:14px}
+.sess-meta>div{border:1px solid var(--line);border-radius:18px;padding:14px 20px;background:rgba(255,255,255,.02);min-width:120px}
+.sess-meta b{display:block;font-size:34px;line-height:1;color:var(--green);font-family:'Montserrat';font-weight:800}
+.sess-meta span{color:var(--muted);font-size:13px;font-weight:600}
+.sess-filter{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
+.sess-filter button{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--muted);transition:all .3s}
+.sess-filter button:hover{border-color:var(--green);color:var(--text)}
+.sess-filter button.on{background:var(--green);border-color:var(--green);color:#fff}
+.sess-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px}
+.sess{display:flex;flex-direction:column;text-align:start;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,#1a1d1b,#131413);overflow:hidden;cursor:pointer;transition:border-color .35s,transform .45s var(--ease),box-shadow .45s;color:inherit;font:inherit;padding:0}
+.sess.hide{display:none}
+.sess:hover{border-color:rgba(16,168,97,.55);transform:translateY(-4px);box-shadow:0 24px 60px -30px rgba(16,168,97,.55)}
+.sess-cover{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 30% 20%,rgba(16,168,97,.35),transparent 60%),#0f1110;overflow:hidden;border-bottom:1px solid var(--line)}
+.sess-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .7s var(--ease)}
+.sess:hover .sess-cover img{transform:scale(1.05)}
+.sess-ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;padding:20px;text-align:center;color:var(--muted)}
+.sess-ph svg{width:34px;height:34px;color:var(--green)}
+.sess-ph b{font-size:15px;color:var(--text);line-height:1.35}
+.sess-badges{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:6px;z-index:2}
+.sb{display:inline-flex;align-items:center;gap:5px;background:rgba(10,10,10,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.04em}
+.sb svg{width:11px;height:11px}
+.sb.rec{background:var(--green);border-color:var(--green)}
+.sess-play{position:absolute;z-index:2;inset-inline-end:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(16,168,97,.8);transition:transform .4s var(--ease)}
+.sess-play svg{width:18px;height:18px;margin-left:2px}
+.sess:hover .sess-play{transform:scale(1.12)}
+.sess-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sess-body small{color:var(--green);font-weight:700;font-size:12px;letter-spacing:.06em}
+.sess-body h3{font-size:18px;line-height:1.35;font-weight:800}
+.sess-body p{color:var(--muted);font-size:14px}
+.sess-go{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--muted);transition:color .3s}
+.sess-go svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+[dir=rtl] .sess-go svg{transform:scaleX(-1)}
+.sess:hover .sess-go{color:var(--green)}
+.sess:hover .sess-go svg{transform:translateX(4px)}
+[dir=rtl] .sess:hover .sess-go svg{transform:scaleX(-1) translateX(4px)}
+.sessbox{width:min(1100px,100%);background:#131413;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100dvh - 32px)}
+.sesstop{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sesstop small{color:var(--green);font-weight:700;font-size:12px}
+.sesstop h3{font-size:clamp(16px,2vw,20px);line-height:1.3}
+.sessact{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sesstabs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.sesstabs button{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;color:var(--muted)}
+.sesstabs button svg{width:14px;height:14px}
+.sesstabs button.on{background:var(--green);color:#fff}
+.sessdl{font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.sessdl:hover{border-color:var(--green);color:var(--text)}
+.sessframe{position:relative;background:#0b0c0b;height:min(72dvh,720px)}
+.sessframe.rec{height:min(60dvh,560px)}
+.sessframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:640px){.sess-meta>div{min-width:0;padding:12px 16px}.sessframe{height:70dvh}.sesstop{position:relative;padding-inline-end:64px}.sesstop .rvx{position:absolute;top:14px;inset-inline-end:14px}}
 </style>
 </head>
 <body class="no-js">
@@ -414,6 +467,7 @@ html[dir=rtl] .car-slide figcaption{direction:rtl;text-align:right}
     <a href="#work" data-go="work" data-t="navWork"></a>
     <a href="#skills" data-go="skills" data-t="navSkills"></a>
     <a href="#experience" data-go="experience" data-t="navExp"></a>
+    <a href="#sessions" data-go="sessions" data-nav-sessions style="display:none"></a>
     <a href="#form" data-go="form" data-t="navForm"></a>
     <a href="#contact" data-go="contact" data-t="navContact"></a>
   </nav>
@@ -428,6 +482,7 @@ html[dir=rtl] .car-slide figcaption{direction:rtl;text-align:right}
   <a href="#work" data-go="work" data-t="navWork"></a>
   <a href="#skills" data-go="skills" data-t="navSkills"></a>
   <a href="#experience" data-go="experience" data-t="navExp"></a>
+  <a href="#sessions" data-go="sessions" data-nav-sessions style="display:none"></a>
   <a href="#form" data-go="form" data-t="navForm"></a>
   <a href="#contact" data-go="contact" data-t="navContact"></a>
 </div>
